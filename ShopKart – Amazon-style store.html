@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ShopKart – Online Shopping</title>
+<style>
+:root{--nav:#131a22;--nav2:#232f3e;--accent:#febd69;--cta:#ffd814;--cta2:#fa8900;--bg:#eaeded;--card:#fff;--text:#0f1111;--muted:#565959;--link:#007185;--price:#b12704;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1418;--card:#1b232c;--text:#e8ecef;--muted:#9aa5ad;--link:#4fc3d9;--price:#ff8a65}}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text)}
+header{background:var(--nav);color:#fff;display:flex;gap:12px;align-items:center;padding:10px 14px;flex-wrap:wrap}
+.logo{font-size:24px;font-weight:700;letter-spacing:-.5px;cursor:pointer}
+.logo span{color:var(--accent)}
+.search{flex:1;min-width:220px;display:flex;border-radius:6px;overflow:hidden}
+.search select{border:0;background:#e6e6e6;padding:0 8px;font-size:13px;color:#111}
+.search input{flex:1;border:0;padding:10px;font-size:15px;min-width:0}
+.search button{border:0;background:var(--accent);padding:0 16px;font-size:18px;cursor:pointer}
+.hbtn{background:none;border:1px solid transparent;color:#fff;cursor:pointer;font-size:14px;padding:6px 8px;border-radius:3px}
+.hbtn:hover,.hbtn:focus-visible{border-color:#fff;outline:none}
+.cart-count{color:var(--cta2);font-weight:700;font-size:16px}
+nav{background:var(--nav2);color:#fff;display:flex;gap:4px;padding:6px 14px;overflow-x:auto;white-space:nowrap}
+nav button{background:none;border:1px solid transparent;color:#fff;padding:6px 10px;cursor:pointer;font-size:14px;border-radius:3px}
+nav button:hover,nav button.on{border-color:#fff}
+.hero{background:linear-gradient(120deg,#232f3e,#37475a 55%,#febd69);color:#fff;padding:36px 24px;min-height:190px;display:flex;flex-direction:column;justify-content:center}
+.hero h1{margin:0 0 8px;font-size:clamp(24px,4vw,40px);max-width:600px}
+.hero p{margin:0 0 16px;max-width:520px;opacity:.9}
+.btn{background:var(--cta);color:#111;border:1px solid #fcd200;border-radius:20px;padding:8px 18px;cursor:pointer;font-size:14px}
+.btn:hover{background:#f7ca00}
+.btn.orange{background:#ffa41c;border-color:#ff8f00}
+main{max-width:1300px;margin:0 auto;padding:16px}
+.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px}
+.bar h2{margin:0;font-size:20px}
+.bar select{padding:6px;border-radius:6px;border:1px solid #aaa;background:var(--card);color:var(--text)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.card{background:var(--card);padding:12px;display:flex;flex-direction:column;gap:6px;border-radius:4px}
+.pic{height:150px;display:grid;place-items:center;font-size:72px;border-radius:4px}
+.card h3{font-size:15px;font-weight:500;margin:4px 0 0;line-height:1.3}
+.card h3:hover{color:var(--link);cursor:pointer}
+.stars{color:#ffa41c;font-size:14px}.stars small{color:var(--link)}
+.price{font-size:20px;color:var(--text)}.price s{font-size:13px;color:var(--muted);margin-left:6px}
+.off{color:var(--price);font-size:13px}
+.card .btn{margin-top:auto}
+.empty{padding:40px;text-align:center;color:var(--muted)}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:var(--card);box-shadow:-4px 0 20px #0006;transform:translateX(105%);transition:transform .25s;z-index:20;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+.drawer.open{transform:none}
+.drawer header{background:var(--nav2);justify-content:space-between}
+.items{flex:1;overflow:auto;padding:10px}
+.item{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #8884;align-items:center}
+.item .pic{height:60px;width:60px;font-size:34px;flex:none}
+.item div:nth-child(2){flex:1;font-size:14px}
+.qty{display:flex;align-items:center;gap:6px;margin-top:6px}
+.qty button{width:26px;height:26px;border-radius:50%;border:1px solid #888;background:var(--card);color:var(--text);cursor:pointer}
+.rm{color:var(--link);background:none;border:0;cursor:pointer;font-size:13px}
+.total{padding:14px;border-top:1px solid #8884;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+.total p{margin:0 0 10px;font-size:18px}
+.total .btn{width:100%}
+.scrim{position:fixed;inset:0;background:#0007;z-index:15;display:none}.scrim.open{display:block}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--nav);color:#fff;padding:10px 18px;border-radius:6px;opacity:0;transition:opacity .2s;z-index:30;pointer-events:none}
+.toast.show{opacity:1}
+footer{background:var(--nav2);color:#ddd;text-align:center;padding:24px;margin-top:24px;font-size:13px}
+@media (prefers-reduced-motion:reduce){.drawer{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo" onclick="setCat('All');q.value=''">shop<span>kart</span></div>
+  <form class="search" onsubmit="event.preventDefault();render()">
+    <select id="cat" aria-label="Category" onchange="setCat(this.value)"></select>
+    <input id="q" placeholder="Search ShopKart" aria-label="Search" oninput="render()">
+    <button aria-label="Search">🔍</button>
+  </form>
+  <button class="hbtn" onclick="toast('Sign-in is just a demo here')">Hello, Sign in</button>
+  <button class="hbtn" onclick="openCart(true)" aria-label="Open cart">🛒 <span class="cart-count" id="count">0</span> Cart</button>
+</header>
+<nav id="nav"></nav>
+<section class="hero">
+  <h1>Big savings on everyday essentials</h1>
+  <p>Electronics, books, fashion and home picks with up to 40% off this week.</p>
+  <div><button class="btn" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Shop deals</button></div>
+</section>
+<main id="products">
+  <div class="bar">
+    <h2 id="title">All products</h2>
+    <label>Sort by <select id="sort" onchange="render()">
+      <option value="rel">Featured</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option><option value="rate">Avg. rating</option>
+    </select></label>
+  </div>
+  <div class="grid" id="grid"></div>
+</main>
+<footer>ShopKart is a demo storefront built with HTML, CSS and JavaScript. No real orders are placed.</footer>
+
+<div class="scrim" id="scrim" onclick="openCart(false)"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping cart">
+  <header><strong>Shopping cart</strong><button class="hbtn" onclick="openCart(false)" aria-label="Close cart">✕</button></header>
+  <div class="items" id="items"></div>
+  <div class="total"><p>Subtotal: <strong id="sub">₹0</strong></p><button class="btn orange" onclick="checkout()">Proceed to buy</button></div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const P=[
+{id:1,n:"Wireless Noise-Cancelling Headphones",c:"Electronics",p:4999,m:7999,r:4.5,v:12840,e:"🎧",b:"#dbeafe"},
+{id:2,n:"Smartphone 128GB, 6.5\" Display",c:"Electronics",p:13999,m:17999,r:4.3,v:9210,e:"📱",b:"#e0e7ff"},
+{id:3,n:"Smartwatch with Heart-Rate Tracking",c:"Electronics",p:2499,m:4999,r:4.1,v:5632,e:"⌚",b:"#cffafe"},
+{id:4,n:"Bluetooth Speaker, 12h Battery",c:"Electronics",p:1799,m:2999,r:4.4,v:7788,e:"🔊",b:"#ede9fe"},
+{id:5,n:"The Pragmatic Programmer (Paperback)",c:"Books",p:549,m:899,r:4.7,v:3201,e:"📘",b:"#fef3c7"},
+{id:6,n:"Atomic Habits",c:"Books",p:399,m:699,r:4.8,v:48110,e:"📗",b:"#dcfce7"},
+{id:7,n:"Eloquent JavaScript, 4th Edition",c:"Books",p:699,m:1099,r:4.6,v:1980,e:"📙",b:"#ffedd5"},
+{id:8,n:"Men's Cotton Casual T-Shirt",c:"Fashion",p:349,m:799,r:4.0,v:15402,e:"👕",b:"#fee2e2"},
+{id:9,n:"Running Shoes, Lightweight",c:"Fashion",p:1599,m:2999,r:4.3,v:8820,e:"👟",b:"#fce7f3"},
+{id:10,n:"Canvas Backpack, 25L",c:"Fashion",p:899,m:1499,r:4.2,v:6400,e:"🎒",b:"#f3e8ff"},
+{id:11,n:"Stainless Steel Water Bottle, 1L",c:"Home",p:429,m:699,r:4.4,v:22000,e:"🍶",b:"#d1fae5"},
+{id:12,n:"LED Desk Lamp with USB Port",c:"Home",p:799,m:1299,r:4.2,v:4310,e:"💡",b:"#fef9c3"},
+{id:13,n:"Non-stick Cookware Set, 3 pcs",c:"Home",p:1499,m:2499,r:4.1,v:3105,e:"🍳",b:"#ffe4e6"},
+{id:14,n:"Ergonomic Office Chair",c:"Home",p:6499,m:9999,r:4.3,v:2750,e:"🪑",b:"#e2e8f0"}
+];
+const cats=["All",...new Set(P.map(p=>p.c))];
+let cat="All",cart={};
+try{cart=JSON.parse(localStorage.getItem("sk_cart")||"{}")}catch(e){}
+const $=id=>document.getElementById(id), q=$("q");
+const inr=n=>"₹"+n.toLocaleString("en-IN");
+function save(){try{localStorage.setItem("sk_cart",JSON.stringify(cart))}catch(e){}}
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("show"),1800)}
+function setCat(c){cat=c;$("cat").value=c;render()}
+function stars(r){const f=Math.round(r);return "★".repeat(f)+"☆".repeat(5-f)}
+function render(){
+  $("nav").innerHTML=cats.map(c=>`<button class="${c===cat?'on':''}" onclick="setCat('${c}')">${c}</button>`).join("");
+  $("cat").innerHTML=cats.map(c=>`<option ${c===cat?'selected':''}>${c}</option>`).join("");
+  const t=q.value.trim().toLowerCase();
+  let l=P.filter(p=>(cat==="All"||p.c===cat)&&(!t||p.n.toLowerCase().includes(t)||p.c.toLowerCase().includes(t)));
+  const s=$("sort").value;
+  if(s==="lo")l.sort((a,b)=>a.p-b.p);if(s==="hi")l.sort((a,b)=>b.p-a.p);if(s==="rate")l.sort((a,b)=>b.r-a.r);
+  $("title").textContent=(cat==="All"?"All products":cat)+" ("+l.length+")";
+  $("grid").innerHTML=l.length?l.map(p=>`<article class="card">
+    <div class="pic" style="background:${p.b}">${p.e}</div>
+    <h3>${p.n}</h3>
+    <div class="stars">${stars(p.r)} <small>${p.r} (${p.v.toLocaleString("en-IN")})</small></div>
+    <div class="price">${inr(p.p)}<s>${inr(p.m)}</s></div>
+    <div class="off">${Math.round((1-p.p/p.m)*100)}% off</div>
+    <button class="btn" onclick="add(${p.id})">Add to cart</button></article>`).join(""):`<div class="empty">No products match “${t}”. Try a different word or category.</div>`;
+}
+function add(id){cart[id]=(cart[id]||0)+1;save();drawCart();toast("Added to cart")}
+function chg(id,d){cart[id]+=d;if(cart[id]<=0)delete cart[id];save();drawCart()}
+function rm(id){delete cart[id];save();drawCart()}
+function openCart(o){$("drawer").classList.toggle("open",o);$("scrim").classList.toggle("open",o)}
+function drawCart(){
+  const ids=Object.keys(cart);let sum=0,n=0;
+  $("items").innerHTML=ids.length?ids.map(id=>{const p=P.find(x=>x.id==id),k=cart[id];sum+=p.p*k;n+=k;
+    return `<div class="item"><div class="pic" style="background:${p.b}">${p.e}</div>
+    <div>${p.n}<br><strong>${inr(p.p)}</strong>
+    <div class="qty"><button onclick="chg(${id},-1)" aria-label="Decrease">−</button>${k}<button onclick="chg(${id},1)" aria-label="Increase">+</button> <button class="rm" onclick="rm(${id})">Delete</button></div></div></div>`}).join(""):`<div class="empty">Your cart is empty. Add something from the store.</div>`;
+  $("sub").textContent=inr(sum);$("count").textContent=n;
+}
+function checkout(){
+  if(!Object.keys(cart).length){toast("Your cart is empty");return}
+  cart={};save();drawCart();openCart(false);toast("Order placed (demo). Thank you!");
+}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")openCart(false)});
+render();drawCart();
+</script>
+</body>
+</html>
